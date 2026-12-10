@@ -21,10 +21,10 @@ npx hexo new post "文章标题" --slug my-post
 
 在 `source/_posts/my-post.md` 编写正文。填写 `description` 可在文章列表显示摘要。文章标签使用 `tags`。站名和介绍在 `_config.yml`，关于页在 `source/about/index.md`，主题在 `themes/fieldnotes/`。
 
-首页项目卡片的名称、介绍和链接在 `source/_data/projects.yml`。
+独立的 [个人项目页](https://hank-tku.github.io/projects/) 从 `source/_data/projects.yml` 读取项目名称、介绍和链接。项目页的标题与介绍在 `source/projects/index.md`。
 
 ## 发布
 
 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。将修改提交到 `main` 后，Pages 工作流会重新构建并发布。也可在 Actions 中手动运行工作流。
 
-首页配图是用 ImageGen 生成的海岸山径风景。
+首页配图是用 ImageGen 生成的海岸山径风景。Agent Bridge 卡片使用其[项目主页](https://henryzhang-tn.github.io/agent-bridge/)的封面图。

@@ -1,3 +1,12 @@
+- name: Agent Bridge
+  description: 面向 AI 编程工具的多 Agent 协作插件，支持跨工具派发任务、跟踪进度和验收结果。
+  language: Node.js / MCP
+  homepage: https://henryzhang-tn.github.io/agent-bridge/
+  repository: https://github.com/henryzhang-tn/agent-bridge
+  license: MIT
+  license_url: https://github.com/henryzhang-tn/agent-bridge/blob/main/LICENSE
+  artwork: images/agent-bridge.jpg
+
 - name: KeyRing
   description: 本地优先的密码管理器，支持工作区、快速填充和局域网同步。
   language: Dart / Flutter

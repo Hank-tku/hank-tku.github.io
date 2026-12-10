@@ -4,7 +4,10 @@
       <div class="hero-copy">
         <h1 id="site-intro"><%= config.hero_title_first %><br><span><%= config.hero_title_second %></span></h1>
         <p><%= config.description %></p>
-        <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
+        <div class="hero-actions">
+          <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
+          <a class="read-link secondary" id="projects" href="<%= url_for('projects/') %>">查看项目 <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="hero-media">
         <img src="<%= url_for('images/coastal-ridge.jpg') %>" alt="薄雾中的海岸山脊，一条小径穿过草地" width="1440" height="874" fetchpriority="high">
@@ -23,7 +26,4 @@
     <%- partial('parts/post-list', { posts: page.posts }) %>
     <%- partial('parts/pagination') %>
   </section>
-  <% if (page.current === 1) { %>
-    <%- partial('parts/projects') %>
-  <% } %>
 </div>
