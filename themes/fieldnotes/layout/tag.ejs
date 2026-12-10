@@ -1,0 +1,6 @@
+<div class="wrap listing">
+  <a class="text-link" href="<%= url_for('archives/') %>">← 文章归档</a>
+  <h1 class="page-title"><%= page.tag %></h1>
+  <%- partial('parts/post-list', { posts: page.posts }) %>
+  <%- partial('parts/pagination') %>
+</div>

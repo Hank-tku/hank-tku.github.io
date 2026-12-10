@@ -1,0 +1,23 @@
+<article class="reading">
+  <header class="reading-header">
+    <a class="text-link back-link" href="<%= url_for('archives/') %>">← 文章归档</a>
+    <div class="post-meta">
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time>
+      <% page.tags.each(tag => { %>
+        <a class="tag" href="<%= url_for(tag.path) %>" rel="tag"><%= tag.name %></a>
+      <% }) %>
+    </div>
+    <h1 class="page-title"><%= page.title %></h1>
+  </header>
+  <div class="prose"><%- page.content %></div>
+  <% if (page.prev || page.next) { %>
+    <nav class="post-navigation" aria-label="相邻文章">
+      <% if (page.prev) { %>
+        <a href="<%= url_for(page.prev.path) %>" rel="prev"><span>较新的文章</span><%= page.prev.title %></a>
+      <% } %>
+      <% if (page.next) { %>
+        <a href="<%= url_for(page.next.path) %>" rel="next"><span>较早的文章</span><%= page.next.title %></a>
+      <% } %>
+    </nav>
+  <% } %>
+</article>

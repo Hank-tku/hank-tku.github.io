@@ -1,0 +1,15 @@
+<ul class="post-list">
+  <% posts.each(post => { %>
+    <li class="post-row">
+      <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+      <div class="post-summary">
+        <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+        <% if (post.description) { %><p><%= post.description %></p><% } %>
+      </div>
+      <% if (post.tags.length) { %>
+        <% const tag = post.tags.first(); %>
+        <a class="tag" href="<%= url_for(tag.path) %>" rel="tag"><%= tag.name %></a>
+      <% } %>
+    </li>
+  <% }) %>
+</ul>

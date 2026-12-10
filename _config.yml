@@ -1,0 +1,33 @@
+title: Hank 的笔记
+description: 记录开发中的问题、用过的工具，以及值得留下的方法。
+author: Hank
+language: zh-CN
+timezone: Asia/Shanghai
+
+url: https://hank-tku.github.io
+permalink: posts/:title/
+pretty_urls:
+  trailing_index: false
+
+theme: fieldnotes
+per_page: 10
+excerpt_depth: 1
+
+index_generator:
+  per_page: 6
+  order_by: -date
+archive_generator:
+  yearly: false
+  monthly: false
+  daily: false
+
+github_url: https://github.com/Hank-tku
+hero_title_first: 写代码，
+hero_title_second: 也写下来。
+
+tag_map:
+  随笔: essays
+  Hexo: hexo
+  GitHub Pages: github-pages
+  开发笔记: development-notes
+  排错: troubleshooting

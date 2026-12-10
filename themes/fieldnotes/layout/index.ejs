@@ -1,0 +1,26 @@
+<div class="wrap">
+  <% if (page.current === 1) { %>
+    <section class="hero" aria-labelledby="site-intro">
+      <div class="hero-copy">
+        <h1 id="site-intro"><%= config.hero_title_first %><br><span><%= config.hero_title_second %></span></h1>
+        <p><%= config.description %></p>
+        <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-media">
+        <img src="<%= url_for('images/coastal-ridge.jpg') %>" alt="薄雾中的海岸山脊，一条小径穿过草地" width="1440" height="874" fetchpriority="high">
+      </div>
+    </section>
+  <% } %>
+  <section class="article-section" id="articles" aria-labelledby="articles-title">
+    <div class="section-title">
+      <% if (page.current === 1) { %>
+        <h2 id="articles-title">最新文章</h2>
+      <% } else { %>
+        <h1 id="articles-title">最新文章</h1>
+      <% } %>
+      <a class="text-link" href="<%= url_for('archives/') %>">全部文章 <span aria-hidden="true">→</span></a>
+    </div>
+    <%- partial('parts/post-list', { posts: page.posts }) %>
+    <%- partial('parts/pagination') %>
+  </section>
+</div>
