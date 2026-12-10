@@ -23,4 +23,7 @@
     <%- partial('parts/post-list', { posts: page.posts }) %>
     <%- partial('parts/pagination') %>
   </section>
+  <% if (page.current === 1) { %>
+    <%- partial('parts/projects') %>
+  <% } %>
 </div>

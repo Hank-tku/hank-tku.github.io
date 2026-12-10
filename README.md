@@ -21,6 +21,8 @@ npx hexo new post "文章标题" --slug my-post
 
 在 `source/_posts/my-post.md` 编写正文。填写 `description` 可在文章列表显示摘要。文章标签使用 `tags`。站名和介绍在 `_config.yml`，关于页在 `source/about/index.md`，主题在 `themes/fieldnotes/`。
 
+首页项目卡片的名称、介绍和链接在 `source/_data/projects.yml`。
+
 ## 发布
 
 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。将修改提交到 `main` 后，Pages 工作流会重新构建并发布。也可在 Actions 中手动运行工作流。

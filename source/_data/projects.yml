@@ -1,0 +1,10 @@
+- name: KeyRing
+  description: 本地优先的密码管理器，支持工作区、快速填充和局域网同步。
+  language: Dart / Flutter
+  repository: https://github.com/Hank-tku/KeyRing
+  homepage: https://hank-tku.github.io/KeyRing/
+
+- name: 股势 TrendStock
+  description: A 股波段分析工具，支持本地关注列表、策略回测与复盘。
+  language: Dart / Flutter
+  repository: https://github.com/Hank-tku/treadStock
