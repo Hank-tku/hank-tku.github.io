@@ -1,6 +1,6 @@
 ---
 title: 用 Hexo 搭建 GitHub Pages 博客
-date: "2026-12-09T09:00:00+08:00"
+date: "2026-12-09T09:00:00"
 description: 本地写 Markdown，推送到 GitHub 后自动生成和发布静态页面。
 tags:
   - Hexo
