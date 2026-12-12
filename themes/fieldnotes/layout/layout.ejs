@@ -14,25 +14,30 @@
   <meta property="og:description" content="<%= description %>">
   <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
   <meta property="og:url" content="<%= full_url_for(page.path || '/') %>">
-  <meta property="og:image" content="<%= full_url_for(page.image || 'images/coastal-ridge.jpg') %>">
+  <% if (page.image) { %>
+    <meta property="og:image" content="<%= full_url_for(page.image) %>">
+  <% } %>
   <link rel="canonical" href="<%= full_url_for(page.path || '/') %>">
   <link rel="icon" href="<%= url_for('favicon.svg') %>" type="image/svg+xml">
   <link rel="stylesheet" href="<%= url_for('css/site.css') %>">
+  <% if (is_current('projects/', true)) { %>
+    <link rel="stylesheet" href="<%= url_for('css/projects.css') %>">
+  <% } %>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="<%= url_for('/') %>">
+      <a class="brand" href="<%= url_for('/') %>" aria-label="<%= config.title %>首页">
         <span class="brand-mark" aria-hidden="true">H</span>
-        <span><%= config.title %></span>
+        <span><%= config.author %></span>
       </a>
       <nav aria-label="主导航" class="site-nav">
         <a href="<%= url_for('/') %>" <%- is_home() ? 'aria-current="page"' : '' %>>首页</a>
         <a href="<%= url_for('archives/') %>" <%- is_archive() ? 'aria-current="page"' : '' %>>归档</a>
         <a href="<%= url_for('projects/') %>" <%- is_current('projects/', true) ? 'aria-current="page"' : '' %>>项目</a>
         <a href="<%= url_for('about/') %>" <%- is_current('about/', true) ? 'aria-current="page"' : '' %>>关于</a>
-        <a class="external" href="<%= config.github_url %>">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="<%= config.github_url %>">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -42,7 +47,6 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span>© <%= config.author %></span>
-      <a href="<%= config.github_url %>">GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>

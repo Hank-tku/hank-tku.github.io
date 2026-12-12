@@ -1,19 +1,10 @@
 <% const hasPosts = page.posts.length > 0; %>
 <div class="wrap">
   <% if (page.current === 1) { %>
-    <section class="hero" aria-labelledby="site-intro">
-      <div class="hero-copy">
-        <h1 id="site-intro"><%= config.title %></h1>
-        <div class="hero-actions">
-          <% if (hasPosts) { %>
-            <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
-          <% } %>
-          <a class="read-link<%= hasPosts ? ' secondary' : '' %>" id="projects" href="<%= url_for('projects/') %>">查看项目 <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img src="<%= url_for('images/coastal-ridge.jpg') %>" alt="薄雾中的海岸山脊，一条小径穿过草地" width="1440" height="874" fetchpriority="high">
-      </div>
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 class="page-title" id="home-title"><%= config.title %></h1>
+      <p><%= config.description %></p>
+      <a class="text-link home-projects" id="projects" href="<%= url_for('projects/') %>">查看项目 <span aria-hidden="true">→</span></a>
     </section>
   <% } %>
   <% if (hasPosts) { %>

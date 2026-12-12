@@ -27,4 +27,4 @@ npx hexo new post "文章标题" --slug my-post
 
 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。将修改提交到 `main` 后，Pages 工作流会重新构建并发布。也可在 Actions 中手动运行工作流。
 
-首页配图是用 ImageGen 生成的海岸山径风景。Agent Bridge 卡片使用其[项目主页](https://henryzhang-tn.github.io/agent-bridge/)的封面图。
+自定义主题参考 [Cactus Dark](https://probberechts.github.io/hexo-theme-cactus/cactus-dark/public/) 的深色、文字优先布局。
