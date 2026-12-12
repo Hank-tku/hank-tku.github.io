@@ -1,5 +1,5 @@
 title: Hank 的笔记
-description: 记录开发中的问题、用过的工具，以及值得留下的方法。
+description: Hank 的个人博客与项目展示。
 author: Hank
 language: zh-CN
 timezone: Asia/Shanghai
@@ -22,8 +22,6 @@ archive_generator:
   daily: false
 
 github_url: https://github.com/Hank-tku
-hero_title_first: 写代码，
-hero_title_second: 也写下来。
 
 tag_map:
   随笔: essays

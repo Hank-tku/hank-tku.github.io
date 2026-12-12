@@ -1,5 +1,9 @@
 <div class="wrap listing">
   <h1 class="page-title">文章归档</h1>
-  <%- partial('parts/post-list', { posts: page.posts }) %>
-  <%- partial('parts/pagination') %>
+  <% if (page.posts.length) { %>
+    <%- partial('parts/post-list', { posts: page.posts }) %>
+    <%- partial('parts/pagination') %>
+  <% } else { %>
+    <p class="empty-state">暂无文章</p>
+  <% } %>
 </div>

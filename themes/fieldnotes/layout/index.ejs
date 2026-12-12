@@ -1,12 +1,14 @@
+<% const hasPosts = page.posts.length > 0; %>
 <div class="wrap">
   <% if (page.current === 1) { %>
     <section class="hero" aria-labelledby="site-intro">
       <div class="hero-copy">
-        <h1 id="site-intro"><%= config.hero_title_first %><br><span><%= config.hero_title_second %></span></h1>
-        <p><%= config.description %></p>
+        <h1 id="site-intro"><%= config.title %></h1>
         <div class="hero-actions">
-          <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
-          <a class="read-link secondary" id="projects" href="<%= url_for('projects/') %>">查看项目 <span aria-hidden="true">→</span></a>
+          <% if (hasPosts) { %>
+            <a class="read-link" href="#articles">浏览文章 <span aria-hidden="true">↓</span></a>
+          <% } %>
+          <a class="read-link<%= hasPosts ? ' secondary' : '' %>" id="projects" href="<%= url_for('projects/') %>">查看项目 <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-media">
@@ -14,16 +16,18 @@
       </div>
     </section>
   <% } %>
-  <section class="article-section" id="articles" aria-labelledby="articles-title">
-    <div class="section-title">
-      <% if (page.current === 1) { %>
-        <h2 id="articles-title">最新文章</h2>
-      <% } else { %>
-        <h1 id="articles-title">最新文章</h1>
-      <% } %>
-      <a class="text-link" href="<%= url_for('archives/') %>">全部文章 <span aria-hidden="true">→</span></a>
-    </div>
-    <%- partial('parts/post-list', { posts: page.posts }) %>
-    <%- partial('parts/pagination') %>
-  </section>
+  <% if (hasPosts) { %>
+    <section class="article-section" id="articles" aria-labelledby="articles-title">
+      <div class="section-title">
+        <% if (page.current === 1) { %>
+          <h2 id="articles-title">最新文章</h2>
+        <% } else { %>
+          <h1 id="articles-title">最新文章</h1>
+        <% } %>
+        <a class="text-link" href="<%= url_for('archives/') %>">全部文章 <span aria-hidden="true">→</span></a>
+      </div>
+      <%- partial('parts/post-list', { posts: page.posts }) %>
+      <%- partial('parts/pagination') %>
+    </section>
+  <% } %>
 </div>
