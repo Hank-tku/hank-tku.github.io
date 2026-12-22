@@ -9,7 +9,10 @@
   <header class="reading-header">
     <a class="text-link back-link" href="<%= url_for(series ? series.path : 'archives/') %>">← <%= series ? '系列目录' : '文章归档' %></a>
     <div class="post-meta">
-      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %></time>
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY.MM.DD') %><%= page.compiled ? ' 实践' : '' %></time>
+      <% if (page.compiled) { %>
+        <time datetime="<%= page.compiled %>"><%= page.compiled.replace(/-/g, '.') %> 整理</time>
+      <% } %>
       <% if (series) { %>
         <span class="series-count">第 <%= index + 1 %> / <%= parts.length %> 篇</span>
       <% } else { %>

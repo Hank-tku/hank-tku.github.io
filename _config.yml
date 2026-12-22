@@ -24,7 +24,7 @@ archive_generator:
 github_url: https://github.com/Hank-tku
 
 tag_map:
-  FS-Assistant: fs-assistant
+  问答助手: qa-assistant
   Agent Bridge: agent-bridge
   随笔: essays
   Hexo: hexo
